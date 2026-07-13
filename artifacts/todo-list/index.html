@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>Liste de tâches</title>
+    <meta name="description" content="Une liste de tâches simple pour ajouter, terminer et supprimer des tâches, sauvegardées localement dans votre navigateur." />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content="Liste de tâches" />
+    <meta property="og:description" content="Une liste de tâches simple, rapide, sans compte ni serveur." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Liste de tâches" />
+    <meta name="twitter:description" content="Une liste de tâches simple, rapide, sans compte ni serveur." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <main class="board" aria-label="Liste de tâches">
+        <header class="board-header">
+          <p class="board-kicker">Aujourd'hui</p>
+          <h1 class="board-title">Vos tâches</h1>
+        </header>
+
+        <form id="todo-form" class="add-form" autocomplete="off">
+          <input
+            id="todo-input"
+            class="add-input"
+            type="text"
+            name="task"
+            placeholder="Ajouter une tâche…"
+            maxlength="200"
+            aria-label="Nouvelle tâche"
+          />
+          <button type="submit" class="add-button" aria-label="Ajouter">
+            <span aria-hidden="true">+</span>
+          </button>
+        </form>
+
+        <div class="filters" role="tablist" aria-label="Filtrer les tâches">
+          <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">Toutes</button>
+          <button type="button" class="filter-btn" data-filter="active" role="tab" aria-selected="false">À faire</button>
+          <button type="button" class="filter-btn" data-filter="completed" role="tab" aria-selected="false">Terminées</button>
+        </div>
+
+        <ul id="todo-list" class="todo-list"></ul>
+
+        <p id="empty-state" class="empty-state" hidden>Rien ici pour l'instant. Ajoutez votre première tâche ✎</p>
+
+        <footer class="board-footer">
+          <span id="todo-count" class="todo-count">0 tâche</span>
+          <button id="clear-completed" type="button" class="clear-btn" hidden>Effacer les terminées</button>
+        </footer>
+      </main>
+    </div>
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>

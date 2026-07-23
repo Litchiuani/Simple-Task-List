@@ -1,0 +1,57 @@
+Crée une application web (mobile-first, responsive) appelée "ÉgliseProche" qui permet aux utilisateurs de trouver les églises catholiques les plus proches d'eux et de suivre leurs activités.
+
+## Stack technique
+- Frontend : React + Tailwind CSS
+- Backend : Node.js / Express
+- Base de données : PostgreSQL (via Replit DB ou Neon)
+- Géolocalisation : API Geolocation du navigateur + Google Maps API (ou Leaflet/OpenStreetMap si pas de clé API)
+- Notifications : Web Push API (service worker) pour les notifications navigateur ; prévoir aussi un système d'email de rappel (Nodemailer)
+- Authentification : email/mot de passe + option Google OAuth
+
+## Fonctionnalités principales
+
+### 1. Géolocalisation et recherche
+- Demander l'autorisation de géolocalisation à l'utilisateur (ou saisie manuelle d'une adresse/ville)
+- Afficher sur une carte les paroisses/églises les plus proches, triées par distance
+- Filtres : rayon de recherche (1km, 5km, 10km, 20km), dénomination si pertinent
+
+### 2. Fiche paroisse
+Chaque église a une fiche avec :
+- Nom, adresse, coordonnées GPS, photo
+- Horaires des messes (hebdomadaires : dimanche, semaine) avec possibilité de préciser messes en semaine, vigiles, messes spéciales (jours fériés)
+- Contact (téléphone, email, prêtre responsable)
+- Description courte de la paroisse
+
+### 3. Programmes et événements
+- Chaque paroisse peut publier des événements (retraites, catéchèse, chorale, kermesse, processions, etc.) avec titre, description, date/heure, lieu
+- Liste chronologique des événements à venir par paroisse et vue globale "événements près de moi"
+- Bouton "Je participe" sur chaque événement
+
+### 4. Notifications
+- Quand un utilisateur clique sur "Je participe" à un événement, il reçoit une notification de rappel (push navigateur et/ou email) avant l'événement (ex. 24h avant et 1h avant, configurable)
+- Notification également en cas de changement d'horaire ou d'annulation de l'événement
+
+### 5. Espace administrateur paroisse
+- Interface simple pour qu'un responsable de paroisse (compte avec rôle "admin_paroisse") puisse :
+  - Créer/modifier la fiche de sa paroisse
+  - Gérer les horaires de messes
+  - Publier/modifier/supprimer des événements
+
+### 6. Espace utilisateur
+- Profil avec liste des paroisses suivies et événements auxquels il participe
+- Historique de participation
+- Paramètres de notification (activer/désactiver, délai de rappel)
+
+## Modèle de données (suggestion)
+- users (id, nom, email, mot_de_passe_hash, role, localisation)
+- paroisses (id, nom, adresse, latitude, longitude, telephone, email, description, photo_url)
+- horaires_messes (id, paroisse_id, jour_semaine, heure, type [dominicale/semaine/vigile])
+- evenements (id, paroisse_id, titre, description, date_debut, date_fin, lieu)
+- participations (id, user_id, evenement_id, statut, notifie_avant)
+
+## Priorités de développement
+1. D'abord : géolocalisation + affichage des paroisses proches + fiche paroisse avec horaires
+2. Ensuite : création/gestion d'événements côté admin paroisse
+3. Enfin : système de participation + notifications push/email
+
+Génère d'abord la structure du projet (arborescence des dossiers, schéma de base de données), puis le backend (API REST), puis le frontend. Utilise des données de test (seed) avec 3-4 paroisses fictives pour pouvoir tester l'app immédiatement.
